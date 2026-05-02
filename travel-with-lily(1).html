@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel with Lily – Tvoje putovanje, tvoj ritam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7EFE0;
+    --cream-dark: #EDE0C8;
+    --terra: #C05B34;
+    --terra-light: #D97A52;
+    --terra-pale: #F5DDD3;
+    --navy: #1C2C4A;
+    --navy-light: #2E4470;
+    --gold: #C89A3A;
+    --gold-light: #E8BF6A;
+    --text: #2A1F14;
+    --text-muted: #6B5B48;
+    --white: #FFFFFF;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(247, 239, 224, 0.95);
+    backdrop-filter: blur(8px);
+    padding: 0.8rem 4rem;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+  nav.scrolled .nav-logo { color: var(--navy); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover { color: var(--terra); }
+
+  .nav-cta {
+    background: var(--terra);
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    font-weight: 500 !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--terra-light) !important; transform: translateY(-1px); }
+
+  /* ——— HERO ——— */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--navy) 0%, #2E3F62 45%, #1A3044 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,154,58,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -15%;
+    left: 20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(192,91,52,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text {
+    padding: 8rem 5rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 6vw, 5.2rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--white);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.72);
+    max-width: 420px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+    font-weight: 300;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--terra);
+    color: var(--white);
+    padding: 0.9rem 2.4rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  }
+  .btn-primary:hover {
+    background: var(--terra-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(192,91,52,0.4);
+  }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.35);
+    color: rgba(255,255,255,0.85);
+    padding: 0.9rem 2.4rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+    transform: translateY(-2px);
+  }
+  .hero-img {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #3D6B8F 0%, #5D9B8A 40%, #7BAE6A 70%, #4A7A5A 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 3rem;
+  }
+  .hero-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--navy) 0%, transparent 20%);
+  }
+  .hero-img-quote {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 1rem;
+    padding: 1.5rem 2rem;
+    max-width: 280px;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+  .hero-img-quote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--white);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+  .hero-img-quote span {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  /* Floating mountain shape */
+  .mountain-svg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    z-index: 1;
+  }
+
+  /* ——— SCROLL INDICATOR ——— */
+  .scroll-line {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.4s forwards;
+  }
+  .scroll-line span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .scroll-line-bar {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    animation: scrollPulse 2s 2s infinite;
+  }
+
+  /* ——— STATS STRIP ——— */
+  .stats {
+    background: var(--navy);
+    padding: 3rem 6rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ——— SECTION SHARED ——— */
+  .section { padding: 7rem 6rem; }
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--terra);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--terra);
+  }
+
+  /* ——— ABOUT ——— */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 7rem;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%;
+    padding-bottom: 125%;
+    background: linear-gradient(135deg, #4A7A6A 0%, #6BA88A 50%, #3D6B5A 100%);
+    border-radius: 2rem 2rem 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-accent {
+    position: absolute;
+    top: -1.5rem;
+    right: -1.5rem;
+    width: 60%;
+    padding-bottom: 60%;
+    border: 2px solid var(--gold);
+    border-radius: 2rem;
+    opacity: 0.5;
+  }
+  .about-name-tag {
+    position: absolute;
+    bottom: 2rem;
+    left: -2rem;
+    background: var(--white);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    z-index: 2;
+  }
+  .about-name-tag strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+  }
+  .about-name-tag span {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--terra);
+    text-transform: uppercase;
+  }
+  .about-body p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 1.4rem;
+    font-weight: 300;
+  }
+  .about-body p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .about-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .value-item {
+    background: var(--white);
+    border-radius: 1rem;
+    padding: 1.2rem 1.4rem;
+    border-left: 3px solid var(--gold);
+  }
+  .value-item span {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .value-item small {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ——— SERVICES ——— */
+  .services-section {
+    background: var(--navy);
+    padding: 7rem 6rem;
+  }
+  .services-section .section-title { color: var(--white); }
+  .services-section .section-eyebrow { color: var(--gold-light); }
+  .services-section .section-eyebrow::before { background: var(--gold); }
+  .services-intro {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin-bottom: 4rem;
+    font-weight: 300;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    transition: background 0.3s, transform 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, var(--terra), var(--gold));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.2);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(200,154,58,0.15);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+  .service-card h3 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .service-card p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.58);
+    font-weight: 300;
+  }
+
+  /* ——— HOW IT WORKS ——— */
+  .process-section {
+    background: var(--cream);
+    padding: 7rem 6rem;
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .process-grid::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: calc(12.5%);
+    right: calc(12.5%);
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--cream-dark) 10%, var(--cream-dark) 90%, transparent);
+    z-index: 0;
+  }
+  .process-step {
+    text-align: center;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin: 0 auto 1.8rem;
+    position: relative;
+  }
+  .step-num.active {
+    background: var(--terra);
+    color: var(--white);
+    box-shadow: 0 0 0 8px rgba(192,91,52,0.15);
+  }
+  .step-num.inactive {
+    background: var(--white);
+    color: var(--navy);
+    border: 1.5px solid var(--cream-dark);
+  }
+  .process-step h4 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+  }
+  .process-step p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ——— DESTINATIONS / MARQUEE ——— */
+  .marquee-section {
+    background: var(--terra-pale);
+    padding: 2rem 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--terra);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* ——— CTA / CONTACT ——— */
+  .cta-section {
+    background: var(--cream);
+    padding: 7rem 6rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .cta-text .section-title { margin-bottom: 1.2rem; }
+  .cta-text p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .cta-form-card {
+    background: var(--white);
+    border-radius: 2rem;
+    padding: 3rem;
+    box-shadow: 0 16px 64px rgba(28,44,74,0.08);
+  }
+  .cta-form-card h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+  .cta-form-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #E8DDD0;
+    border-radius: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    font-weight: 300;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--terra);
+    background: var(--white);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .btn-full {
+    width: 100%;
+    padding: 1rem;
+    background: var(--terra);
+    color: var(--white);
+    border: none;
+    border-radius: 2rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    margin-top: 0.5rem;
+  }
+  .btn-full:hover {
+    background: var(--terra-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(192,91,52,0.35);
+  }
+  .contact-note {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .contact-note a {
+    color: var(--terra);
+    text-decoration: none;
+    font-weight: 400;
+  }
+
+  /* ——— TESTIMONIAL ——— */
+  .testimonial-section {
+    background: var(--navy);
+    padding: 6rem 6rem;
+    text-align: center;
+  }
+  .testimonial-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-style: italic;
+    color: var(--white);
+    font-weight: 300;
+    line-height: 1.5;
+    max-width: 760px;
+    margin: 0 auto 2rem;
+  }
+  .testimonial-author {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .testimonial-stars {
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.3rem;
+  }
+
+  /* ——— FOOTER ——— */
+  footer {
+    background: #131D30;
+    padding: 4rem 6rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .footer-brand h2 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .footer-brand p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .footer-social {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .footer-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+    font-weight: 500;
+  }
+  .footer-social a:hover {
+    border-color: var(--terra);
+    color: var(--terra-light);
+  }
+  .footer-col h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.65rem; }
+  .footer-col a {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    background: #0E1625;
+    padding: 1.2rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    font-weight: 300;
+  }
+  .footer-bottom a {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-bottom a:hover { color: var(--terra-light); }
+
+  /* ——— ANIMATIONS ——— */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.5; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.3); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.22s; }
+  .reveal-delay-3 { transition-delay: 0.34s; }
+  .reveal-delay-4 { transition-delay: 0.46s; }
+
+  /* ——— MOBILE ——— */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    nav.scrolled { padding: 0.7rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 7rem 2.5rem 4rem; }
+    .hero-img { height: 40vh; }
+    .stats { grid-template-columns: repeat(2, 1fr); padding: 3rem 2.5rem; }
+    .section { padding: 5rem 2.5rem; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-name-tag { left: 0; }
+    .services-section { padding: 5rem 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-section { padding: 5rem 2.5rem; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid::before { display: none; }
+    .cta-section { grid-template-columns: 1fr; padding: 5rem 2.5rem; gap: 3rem; }
+    .testimonial-section { padding: 5rem 2.5rem; }
+    footer { grid-template-columns: 1fr; padding: 4rem 2.5rem 2.5rem; gap: 2.5rem; }
+    .footer-bottom { padding: 1rem 2.5rem; flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Travel with Lily</a>
+  <ul class="nav-links">
+    <li><a href="#o-meni">O meni</a></li>
+    <li><a href="#usluge">Usluge</a></li>
+    <li><a href="#kako-radi">Kako radi</a></li>
+    <li><a href="#kontakt" class="nav-cta">Planiramo zajedno →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Personalizovano planiranje putovanja</p>
+    <h1 class="hero-headline">
+      Tvoje putovanje,<br>
+      tvoj ritam,<br>
+      <em>tvoje želje.</em>
+    </h1>
+    <p class="hero-sub">
+      Zdravo! Ja sam Ljiljana. Istražujem, planiram i kreiram savršen plan putovanja baš za tebe — ti samo pakuješ kofer i uživaš.
+    </p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">Pokreni planiranje</a>
+      <a href="#o-meni" class="btn-outline">Upoznaj Lily</a>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <div class="hero-img-inner" style="background:none;padding:0;">
+      <img src="PHOTO_PLACEHOLDER" alt="Travel with Lily" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;"/>
+      <div class="hero-img-overlay"></div>
+      <div class="hero-img-quote">
+        <p>"Bez copy-paste šablona. Samo tvoje putovanje."</p>
+        <span>— Ljiljana, Travel with Lily</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-line">
+    <span>Istraži</span>
+    <div class="scroll-line-bar"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item reveal">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Personalizovano</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <span class="stat-num">48h</span>
+    <span class="stat-label">Isporuka plana</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <span class="stat-num">PDF</span>
+    <span class="stat-label">Format koji možeš offline</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <span class="stat-num">🐾</span>
+    <span class="stat-label">Pet-friendly opcije</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="o-meni">
+  <div class="about">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-frame">
+        <svg viewBox="0 0 300 400" style="width:100%;height:100%;position:absolute;top:0;left:0;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5B9BD5"/>
+              <stop offset="100%" stop-color="#8EC5E8"/>
+            </linearGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4A9FA8"/>
+              <stop offset="100%" stop-color="#2D7A85"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#sky)"/>
+          <ellipse cx="240" cy="80" rx="50" ry="50" fill="rgba(255,255,255,0.25)"/>
+          <ellipse cx="200" cy="90" rx="35" ry="35" fill="rgba(255,255,255,0.2)"/>
+          <path d="M0 220 Q75 180 150 210 Q225 240 300 200 L300 400 L0 400 Z" fill="url(#water)"/>
+          <path d="M0 230 Q75 200 150 225 Q225 250 300 215 L300 400 L0 400 Z" fill="rgba(74,159,168,0.6)"/>
+          <path d="M60 220 Q80 140 100 80 Q105 60 110 80 Q120 140 130 220 Z" fill="rgba(100,140,80,0.7)"/>
+          <path d="M160 220 Q185 130 205 70 Q210 50 215 70 Q228 130 245 220 Z" fill="rgba(80,120,60,0.8)"/>
+          <circle cx="150" cy="165" r="5" fill="rgba(255,200,80,0.8)"/>
+          <circle cx="175" cy="150" r="3" fill="rgba(255,200,80,0.6)"/>
+          <text x="20" y="350" font-family="Georgia, serif" font-style="italic" font-size="16" fill="rgba(255,255,255,0.7)">Ljiljana</text>
+          <text x="20" y="372" font-family="Georgia, serif" font-style="italic" font-size="12" fill="rgba(255,255,255,0.5)">Travel with Lily</text>
+        </svg>
+      </div>
+      <div class="about-img-accent"></div>
+      <div class="about-name-tag">
+        <strong>Ljiljana</strong>
+        <span>Travel Planner · @travelwithlily.plan</span>
+      </div>
+    </div>
+    <div class="about-body">
+      <p class="section-eyebrow reveal">O meni</p>
+      <h2 class="section-title reveal">Planiram putovanja<br><em>sa srcem</em></h2>
+      <p class="reveal">Znaš onaj osećaj kad provedeš više vremena guglajući <strong>"šta videti u Rimu"</strong> nego što zapravo uživaš na putu? E, ja to rešavam.</p>
+      <p class="reveal reveal-delay-1">Ja sam Ljiljana i ovo je <strong>Travel with Lily</strong> — mesto gde tvoje putovanje dobija plan koji je skrojen baš za tebe. Istražujem, planiram i kreiram — ti samo pakuješ kofer i uživaš od prvog koraka.</p>
+      <p class="reveal reveal-delay-2">Svaki plan kreiram ručno, sa pažnjom i ljubavlju prema detaljima. Bez generičkih preporuka. Samo tvoje putovanje, tvoj ritam, tvoje želje.</p>
+      <div class="about-values reveal reveal-delay-3">
+        <div class="value-item">
+          <span>Ručna izrada</span>
+          <small>Svaki plan pišem od nule, nikad šabloni</small>
+        </div>
+        <div class="value-item">
+          <span>Tvoj budžet</span>
+          <small>Prilagođeno tačno koliko želiš potrošiti</small>
+        </div>
+        <div class="value-item">
+          <span>Tvoj tempo</span>
+          <small>Opušteno, ubrzano — kako tebi odgovara</small>
+        </div>
+        <div class="value-item">
+          <span>Pet-friendly</span>
+          <small>Hoteli, restorani i atrakcije za ljubimce</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Rim <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Barcelona <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pariz <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Santorini <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Budva <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Amsterdam <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Lisabon <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Prag <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Dubrovnik <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Beč <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Madrid <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kotor <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Rim <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Barcelona <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Pariz <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Santorini <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Budva <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Amsterdam <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Lisabon <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Prag <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Dubrovnik <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Beč <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Madrid <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kotor <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="usluge">
+  <p class="section-eyebrow reveal" style="color:var(--gold-light)">Šta dobijaš</p>
+  <h2 class="section-title reveal" style="color:var(--white)">Sve na <em style="color:var(--gold-light)">jednom mestu</em></h2>
+  <p class="services-intro reveal">Personalizovani plan putovanja u PDF formatu koji možeš otvoriti i bez interneta — rute, restorani, mape, linkovi, saveti i sve što ti treba za savršen odmor.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🗺️</div>
+      <h3>Dnevni itinerar</h3>
+      <p>Svaki dan razrađen sat po sat — šta videti, kojim redom ići, kako uštedjeti vreme i živce.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🍽️</div>
+      <h3>Restorani & Kafići</h3>
+      <p>Lokalna mesta koja vrijedi posetiti — provereni, sa rezervacijom ili bez, za svaki budžet.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">🏨</div>
+      <h3>Smeštaj & Rute</h3>
+      <p>Preporuke smeštaja prilagođene budžetu i stilu, plus najlakši načini kretanja unutar destinacije.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">🐾</div>
+      <h3>Pet-Friendly opcije</h3>
+      <p>Putovanje sa ljubimcem? Sve preporuke uključuju i pet-friendly hotele, restorane i aktivnosti.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">💰</div>
+      <h3>Budžet & Saveti</h3>
+      <p>Procena troškova, gde uštedeti, lokalni transport — da ne budeš iznenađen na licu mesta.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">📎</div>
+      <h3>Linkovi & Info</h3>
+      <p>Direktni linkovi za rezervacije, info o radnom vremenu, ularima, lokalnim festivalima i događajima.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="kako-radi">
+  <div style="text-align:center">
+    <p class="section-eyebrow reveal" style="justify-content:center">Kako funkcioniše</p>
+    <h2 class="section-title reveal">Četiri koraka do<br><em>savršenog putovanja</em></h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num active">01</div>
+      <h4>Piši mi</h4>
+      <p>DM na Instagramu ili popuni formular — reci mi gde ideš, sa kim i kada.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num inactive">02</div>
+      <h4>Kratki razgovor</h4>
+      <p>Pričamo o tvojim željama, budžetu i stilu putovanja da plan bude baš tvoj.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num inactive">03</div>
+      <h4>Izradujem plan</h4>
+      <p>Ručno kreiram tvoj PDF itinerar sa svim detaljima unutar 48 sati.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num inactive">04</div>
+      <h4>Uživaj!</h4>
+      <p>Dobijaš finalni plan, pakuješ kofer i krećeš — bez stresa, samo avantura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="testimonial-stars reveal">★★★★★</div>
+  <blockquote class="testimonial-quote reveal">
+    "Lily mi je napravila plan za Rim koji je bio toliko detaljan i personalizovan da nisam morala ni telefon da gledam. Samo sam hodala i uživala."
+  </blockquote>
+  <p class="testimonial-author reveal">— Ana M., Beograd</p>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="kontakt">
+  <div class="cta-text">
+    <p class="section-eyebrow reveal">Pokreni planiranje</p>
+    <h2 class="section-title reveal">Spreman/na za<br><em>sledeću avanturu?</em></h2>
+    <p class="reveal">Piši mi i počinjemo! Popuni formular ili me pronađi na Instagramu — tu sam da ti pomognem da sledeće putovanje bude ono o kome ćeš pričati godinama.</p>
+    <div class="reveal" style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
+      <a href="https://instagram.com/travelwithlily.plan" target="_blank" class="btn-primary">Instagram @travelwithlily.plan</a>
+    </div>
+  </div>
+
+  <div class="cta-form-card reveal">
+    <h3>Kreiranje upita</h3>
+    <p>Ispuni par detalja i javiću ti se najbrže što mogu.</p>
+    <div class="form-group">
+      <label>Tvoje ime</label>
+      <input type="text" placeholder="Kako da te oslovim?">
+    </div>
+    <div class="form-group">
+      <label>Email ili Instagram</label>
+      <input type="text" placeholder="@instagram ili email@...">
+    </div>
+    <div class="form-group">
+      <label>Destinacija</label>
+      <input type="text" placeholder="Gde ideš? (npr. Rim, Pariz...)">
+    </div>
+    <div class="form-group">
+      <label>Tip putovanja</label>
+      <select>
+        <option value="">Odaberi...</option>
+        <option>Par (romantično)</option>
+        <option>Porodica sa decom</option>
+        <option>Solo avantura</option>
+        <option>Prijatelji</option>
+        <option>Putovanje sa ljubimcem 🐾</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Poruka (opciono)</label>
+      <textarea placeholder="Šta još da znam o tvojim željama?"></textarea>
+    </div>
+    <button class="btn-full" onclick="alert('Hvala! Lily će ti se javiti uskoro. 🌍')">Pošalji upit →</button>
+    <p class="contact-note">Ili direktno na <a href="https://instagram.com/travelwithlily.plan" target="_blank">@travelwithlily.plan</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <h2>Travel with Lily</h2>
+    <p>Personalizovano planiranje putovanja za ljude koji žele da uživaju na putovanjima u skladu sa svojim tempom i životnim stilom.</p>
+    <div class="footer-social">
+      <a href="https://instagram.com/travelwithlily.plan" target="_blank">IG</a>
+      <a href="mailto:hello@travelwithlily.plan">✉</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Navigacija</h4>
+    <ul>
+      <li><a href="#o-meni">O meni</a></li>
+      <li><a href="#usluge">Usluge</a></li>
+      <li><a href="#kako-radi">Kako funkcioniše</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Kontakt</h4>
+    <ul>
+      <li><a href="https://instagram.com/travelwithlily.plan" target="_blank">@travelwithlily.plan</a></li>
+      <li><a href="#">DM na Instagramu</a></li>
+      <li><a href="#">Pet-friendly planiranje</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Travel with Lily. Sva prava zadržana.</p>
+  <a href="#">Napravljeno sa ❤️ za putnike</a>
+</div>
+
+<script>
+  // Scroll nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
